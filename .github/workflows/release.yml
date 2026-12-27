@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.6.*'
+          arch: win64_msvc2019_64
+
+      - name: Configure & build
+        run: |
+          cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+
+      - name: Collect Qt DLLs
+        run: |
+          windeployqt --release build\Release\desktop-pet.exe
+          Compress-Archive -Path build\Release\* -DestinationPath desktop-pet-windows-x64.zip
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop-pet-windows-x64.zip
+          generate_release_notes: true
