@@ -1,5 +1,0 @@
-/root/desktop-pet/build/CMakeFiles/desktop-pet.dir
-/root/desktop-pet/build/CMakeFiles/edit_cache.dir
-/root/desktop-pet/build/CMakeFiles/rebuild_cache.dir
-/root/desktop-pet/build/CMakeFiles/desktop-pet_autogen_timestamp_deps.dir
-/root/desktop-pet/build/CMakeFiles/desktop-pet_autogen.dir
