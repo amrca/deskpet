@@ -33,3 +33,32 @@ jobs:
         with:
           files: desktop-pet-windows-x64.zip
           generate_release_notes: true
+
+  macos-arm64:
+    runs-on: macos-14          # Apple Silicon (M1) runner
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.6.*'
+          arch: mac_arm64
+
+      - name: Configure & build
+        run: |
+          cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+
+      - name: Collect Qt libs & zip
+        run: |
+          macdeployqt build/desktop-pet.app
+          cd build && zip -qry ../desktop-pet-macos-arm64.app.zip desktop-pet.app
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop-pet-macos-arm64.app.zip
+          generate_release_notes: true

@@ -14,3 +14,6 @@ add_executable(desktop-pet
 )
 
 target_link_libraries(desktop-pet PRIVATE Qt6::Widgets)
+
+# macOS: 产出标准 .app 包（其他平台自动忽略此属性）
+set_target_properties(desktop-pet PROPERTIES MACOSX_BUNDLE TRUE)

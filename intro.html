@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeskPet — C++ 跨平台桌面宠物</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: var(--app-font, system-ui, sans-serif); color: var(--foreground, #eee);
+         background: transparent; margin: 0; padding: 24px; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.9em; margin: 0 0 4px; }
+  .sub { color: var(--muted-foreground, #999); margin-bottom: 20px; }
+  .hero { border: 1px solid var(--border, #333); border-radius: 12px; overflow: hidden; margin: 20px 0; }
+  .hero img { width: 100%; display: block; }
+  .cap { padding: 8px 14px; font-size: .85em; color: var(--muted-foreground, #999);
+          border-top: 1px solid var(--border, #333); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .card { border: 1px solid var(--border, #333); border-radius: 10px; padding: 14px 16px; }
+  .card b { display: block; margin-bottom: 4px; }
+  code { background: var(--card, rgba(127,127,127,.15)); padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+  pre { background: var(--card, rgba(127,127,127,.15)); border: 1px solid var(--border, #333);
+        border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: .85em; }
+  a.btn { display: inline-block; background: var(--accent, #4a7dff); color: #fff; text-decoration: none;
+          padding: 10px 22px; border-radius: 8px; font-weight: 600; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DeskPet</h1>
+  <div class="sub">C++ / Qt 6 · 透明 · 置顶 · 可拖动 · 跨平台桌面宠物</div>
+
+  <div class="hero">
+    <img src="docs/screenshot.png" alt="DeskPet 运行截图">
+    <div class="cap">真实运行截图（云电脑虚拟显示下捕获）：宠物悬浮于桌面右下角，透明背景、始终置顶</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><b>🫧 透明无边框</b>窗口背景全透明，只有宠物本体可见，可停在屏幕任意位置</div>
+    <div class="card"><b>📌 始终置顶</b>永远浮在所有窗口之上，拖动时自动保持在最前</div>
+    <div class="card"><b>🎬 定时器动画</b>QTimer 以 12 帧/秒驱动 8 帧待机循环，sin 曲线平滑浮动</div>
+    <div class="card"><b>🖱️ 鼠标拖动</b>按住左键拖到哪就在哪；单击触发反馈（原地小跳）</div>
+    <div class="card"><b>🔌 交互接口</b>预留 <code>PetInteractions</code>：单击 / 双击 / 放下 / 心跳，加反馈不用动动画代码</div>
+    <div class="card"><b>🌍 跨平台</b>一套代码跑 Windows / macOS / Linux，无平台 <code>#ifdef</code></div>
+  </div>
+
+  <h2>下载</h2>
+  <p><a class="btn" href="https://github.com/amrca/deskpet/releases/tag/v0.1.0">v0.1.0 · Windows x64 下载</a></p>
+  <p class="sub">解压即用，内含全部 Qt DLL，无需安装依赖。首次运行若被 SmartScreen 拦截，点"仍要运行"。</p>
+
+  <h2>自己编译</h2>
+<pre># Linux (Debian/Ubuntu)
+sudo apt install qt6-base-dev cmake g++
+cmake -B build -S . &amp;&amp; cmake --build build -j &amp;&amp; ./build/desktop-pet
+
+# Windows (装 Qt + MinGW)
+cmake -B build -S . -G "MinGW Makefiles" &amp;&amp; cmake --build build
+windeployqt build\Release\desktop-pet.exe
+
+# macOS
+brew install qt cmake
+cmake -B build -S . -DCMAKE_PREFIX_PATH=$(brew --prefix qt6) &amp;&amp; cmake --build build -j</pre>
+
+  <h2>技术栈</h2>
+  <p class="sub">C++17 · Qt 6 Widgets · CMake ≥ 3.16 · 源码 <a style="color:var(--accent,#4a7dff)" href="https://github.com/amrca/deskpet">github.com/amrca/deskpet</a></p>
+</div>
+</body>
+</html>
