@@ -35,7 +35,7 @@ jobs:
           generate_release_notes: true
 
   macos-arm64:
-    runs-on: macos-13          # diagnostic: Intel runner
+    runs-on: macos-14          # Apple Silicon (M1) runner
     permissions:
       contents: write
     steps:
